@@ -1,6 +1,7 @@
 # Builds App Builder for the Mac from a tag of its private code repo, signs and notarizes it, starts it
-# once, and puts it on this repo's "app-builder" release, whose files each version replaces. Installed
-# copies look for updates there. That release is never the repo's latest one, which is Sneak Peek's.
+# once, and puts it on a release of its own here, "app-builder-v0.1.0". A release never changes once it is
+# out, so installed copies look for updates on the branch app-builder-updates, whose one file names the
+# newest. No release of these is the repo's latest one, which is Sneak Peek's.
 #
 # `pnpm release` in the code repo starts it. It never runs for a pull request, so nobody else's change
 # ever sees the secrets.
@@ -91,9 +92,16 @@ jobs:
         with:
           name: app-builder
           path: dist
-      # latest-mac.yml goes last: it is what tells an installed copy that the rest is there.
+      # The branch goes last: it is what tells an installed copy that the rest is there.
       - run: |
-          gh release view app-builder >/dev/null 2>&1 || gh release create app-builder --latest=false --title "App Builder" --notes ""
-          gh release upload app-builder --clobber dist/*.dmg dist/*.zip dist/*.blockmap
-          gh release upload app-builder --clobber dist/latest-mac.yml
-          gh release edit app-builder --latest=false --title "App Builder $TAG"
+          release="app-builder-$TAG"
+          mv dist/latest-mac.yml .
+          gh release create "$release" --latest=false --title "App Builder $TAG" --notes "" dist/*.dmg dist/*.zip dist/*.blockmap
+          sed -i -E "s#^( *- url: |path: )#\\1https://github.com/$GH_REPO/releases/download/$release/#" latest-mac.yml
+          cat latest-mac.yml
+          git init -q updates
+          mv latest-mac.yml updates
+          cd updates
+          git add latest-mac.yml
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "App Builder $TAG"
+          git push --force "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" HEAD:refs/heads/app-builder-updates
