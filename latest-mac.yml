@@ -1,0 +1,11 @@
+version: 0.0.4
+files:
+  - url: https://github.com/michael-jordan-coder/sneak-peek-multiplatform-releases/releases/download/app-builder-v0.0.4/App-Builder-mac-arm64.zip
+    sha512: z+PwdFExgt9crtAECdFJ5Y2rvWIBbu0Xeq3a2UVtsgl/W3w7sJCPOnaXFRaZS6O09bWYMxzizFASHl/Pk3txfA==
+    size: 155661924
+  - url: https://github.com/michael-jordan-coder/sneak-peek-multiplatform-releases/releases/download/app-builder-v0.0.4/App-Builder-mac-arm64.dmg
+    sha512: 6r1giobS6geXAibAWM69bUs9OFt2KRLwAg/ZkCp6eFNM2yl5T7mpwgGmJavEz6H0JWZgDhlYMu9JoKEZvVhSfA==
+    size: 159188361
+path: https://github.com/michael-jordan-coder/sneak-peek-multiplatform-releases/releases/download/app-builder-v0.0.4/App-Builder-mac-arm64.zip
+sha512: z+PwdFExgt9crtAECdFJ5Y2rvWIBbu0Xeq3a2UVtsgl/W3w7sJCPOnaXFRaZS6O09bWYMxzizFASHl/Pk3txfA==
+releaseDate: '2026-12-25T20:42:16.474Z'
